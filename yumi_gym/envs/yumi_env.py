@@ -12,7 +12,8 @@ data_path = pybullet_data.getDataPath()
 # hand_brand = 'svhhand'
 # hand_brand = 'shadow'
 # hand_brand = 'inspire'
-hand_brand = 'leaphand'
+# hand_brand = 'leaphand'
+hand_brand = "wuji_left"
 
 if hand_brand == 'linker':
     robot_path = os.path.join('/home/ub/TransHandR/dataset/robot/l21_right/linkerhand_l21_right.urdf')
@@ -27,6 +28,8 @@ elif hand_brand == 'l20_lite_right':
     robot_path = os.path.join('/home/ub/TransHandR/dataset/robot/l20_lite_right/linkerhand_l20lite_right.urdf')
 elif hand_brand == 'leaphand':
     robot_path = os.path.join('/home/ub/TransHandR/dataset/robot/leap_hand/right_hand/leap_hand_right.urdf')
+elif hand_brand == 'wuji_left':
+    robot_path = os.path.join('D:\\2026\\code\\TransRetarget\\dataset\\robot\\wuji_hand\\urdf\\left.urdf')
 
 class YumiEnv(gym.Env):
     """docstring for YumiEnv"""
@@ -173,7 +176,31 @@ class YumiEnv(gym.Env):
                 '12', '13', '14', '15'
                 
             ]
-
+        elif hand_brand == 'wuji_left':
+            self.joints = [
+                'left_root_joint', # 0
+                'left_finger1_joint1', # 1
+                'left_finger1_joint2', # 2
+                'left_finger1_joint3', # 3
+                'left_finger1_joint4', # 4
+                'left_finger2_joint1', # 5
+                'left_finger2_joint2', # 6
+                'left_finger2_joint3', # 7
+                'left_finger2_joint4', # 8
+                'left_finger3_joint1', # 9
+                'left_finger3_joint2', # 10
+                'left_finger3_joint3', # 11
+                'left_finger3_joint4', # 12
+                'left_finger4_joint1', # 13
+                'left_finger4_joint2', # 14
+                'left_finger4_joint3', # 15
+                'left_finger4_joint4', # 16
+                'left_finger5_joint1', # 17
+                'left_finger5_joint2', # 18
+                'left_finger5_joint3', # 19
+                'left_finger5_joint4', # 20
+            ]
+        
         self.action_space = spaces.Box(np.array([-1]*len(self.joints)), np.array([1]*len(self.joints)))
         self.observation_space = spaces.Box(np.array([-1]*len(self.joints)), np.array([1]*len(self.joints)))
 
@@ -223,10 +250,25 @@ class YumiEnv(gym.Env):
         return observation, reward, done, info
 
     def reset(self):
+        print("reset: 开始重置")
+        print(f"当前工作目录: {os.getcwd()}")
+        print(f"robot_path 值: {robot_path}")
+        print(f"路径是否存在: {os.path.exists(robot_path)}")
+        print(f"pybullet 连接: {p.isConnected()}")
+        
+        # 如果路径不存在，主动停止
+        if not os.path.exists(robot_path):
+            raise RuntimeError("URDF 文件不存在！")
         k=0
+        print("reset: 重置模拟环境")
         p.resetSimulation()
         self.step_counter = 0
+        print("reset: 加载 URDF")
+        print(robot_path)
         self.yumiUid = p.loadURDF(robot_path, [0,0,0.05],useFixedBase=True, flags=p.URDF_USE_SELF_COLLISION+p.URDF_USE_SELF_COLLISION_EXCLUDE_ALL_PARENTS)
+        print(f"reset: loadURDF 返回 uid = {self.yumiUid}")
+        if self.yumiUid < 0:
+            raise RuntimeError(f"加载 URDF 失败，路径: {self.robot_path}")
         floor = p.loadURDF(pybullet_data.getDataPath() + '/plane.urdf', [0, 0, 0], p.getQuaternionFromEuler([0, 0, 0]))
         # self.tableUid = p.loadURDF(os.path.join(pybullet_data.getDataPath(),
         #     "table/table.urdf"), basePosition=[0,0,-0.65])

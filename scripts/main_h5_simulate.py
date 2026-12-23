@@ -4,8 +4,8 @@
 import sys
 import os
 # 添加项目根目录和 yumi_gym 父目录到路径
-sys.path.insert(0, '/home/ub/TransHandR')
-sys.path.insert(0, '/home/ub/TransHandR/yumi_gym')
+# sys.path.insert(0, '/home/ub/TransHandR')
+# sys.path.insert(0, '/home/ub/TransHandR/yumi_gym')
 
 import gym, yumi_gym
 import pybullet as p
@@ -23,8 +23,10 @@ def trans2realworld(angle):
     return angle_real
 
 
-hand_brand = 'l20_lite_right'
-h5_file_path = f'/home/ub/TransHandR/output/h5/{hand_brand}/{hand_brand}_output.h5'
+# hand_brand = 'l20_lite_right'
+# h5_file_path = f'/home/ub/TransHandR/output/h5/{hand_brand}/{hand_brand}_output.h5'
+hand_brand = 'wuji_left'
+h5_file_path = "D:\\2026\\code\\TransRetarget\\output\\h5\\Optimized\\wuji_left\\wuji_left_output.h5"
 
 h5_file = h5py.File(h5_file_path, 'r')
 r_glove_angles = h5_file['outputs'][:]
@@ -35,6 +37,7 @@ h5_file.close()
 
 # 初始化虚拟环境
 env = gym.make('yumi-v0')
+print("虚拟环境初始化完成")
 observation = env.reset()
 camera_distance = 2
 camera_yaw = 90

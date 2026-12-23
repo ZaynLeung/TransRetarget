@@ -5,7 +5,7 @@
 import sys
 import os
 # 添加项目根目录到 Python 路径
-sys.path.insert(0, '/home/ub/TransHandR')
+# sys.path.insert(0, '/home/ub/TransHandR')
 
 import h5py
 import torch
@@ -224,7 +224,6 @@ def test_model_loading(model_path=None, input_path=None, output_file=None, keys=
     except Exception as e:
         print(f"Error loading model: {str(e)}")
         return None, None
-
 # 消融实验类型
 ab_experiment_name = 'Optimized'
 # ab_experiment_name = 'None'
@@ -234,14 +233,17 @@ ab_experiment_name = 'Optimized'
 # ab_experiment_name = 'ab_tip_dis_loss'
 if __name__ == "__main__":
     if data_tpye == 'visionpro':
-        input_dir = f'/home/ub/TransHandR/dataset/data/h5/glove_data_aligned.h5'
+        # input_dir = f'/home/ub/TransHandR/dataset/data/h5/glove_data_aligned.h5'
         # out_dir = f'D:\\2026\\code\\TransHandR\\TransHandR\\output\\h5\\{hand_brand}\\{hand_brand}_outputVP.h5'
         # input_dir = f'D:\\2026\\code\\TransHandR\\TransHandR\\dataset\\data\\h5\\test_glove_data0204_aligned.h5'
-        out_dir = f'/home/ub/TransHandR/output/h5/{hand_brand}/{hand_brand}_output.h5'
+        # out_dir = f'/home/ub/TransHandR/output/h5/{hand_brand}/{hand_brand}_output.h5'
         # out_dir = f'D:\\2026\\code\\TransHandR\\TransHandR\\output\\h5\\{ab_experiment_name}\\{hand_brand}\\{hand_brand}_output.h5'
         # model_path=f'D:\\2026\\code\\TransHandR\\TransHandR\\checkpoint\\models\\{data_tpye}\\{hand_brand}\\model_final.pth'
-        model_path=f'/home/ub/TransHandR/checkpoint/models/{ab_experiment_name}/{hand_brand}/model_final.pth'
+        # model_path=f'/home/ub/TransHandR/checkpoint/models/{ab_experiment_name}/{hand_brand}/model_final.pth'
         # model_path=f'D:\\2026\\code\\TransHandR\\TransHandR\\checkpoint\\models\\None\\{hand_brand}\\model_final.pth'
+        input_dir = f"D:\\2026\\code\\TransRetarget\\dataset\\data\\h5\\glove_data_aligned.h5"
+        out_dir = f"D:\\2026\\code\\TransRetarget\\output\\h5\\{ab_experiment_name}\\{hand_brand}\\{hand_brand}_output.h5"
+        model_path=f"D:\\2026\\code\\TransRetarget\\checkpoint\\logs\\Optimized\\wuji_left\\model_final.pth"
         keys = None
     else:
         input_dir = f'/home/ub/TransHandR/dataset/data/h5/sign_glove_aligned.h5'
