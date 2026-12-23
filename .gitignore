@@ -68,3 +68,19 @@ checkpoint/
 # 忽略临时文件夹
 temp/
 tmp/
+
+# 本地环境、系统文件和运行日志
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+*.log
+.DS_Store
+Thumbs.db
+
+# URDF 可能受第三方许可限制；仅在本地配置，不提交
+*.[uU][rR][dD][fF]
+
+# HDF5 采集数据及处理产物仅保存在本地，不提交
+*.[hH]5
