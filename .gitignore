@@ -68,3 +68,7 @@ checkpoint/
 # 忽略临时文件夹
 temp/
 tmp/
+
+# Keep local robot models and HDF5 data out of Git
+*.[uU][rR][dD][fF]
+*.[hH]5
